@@ -185,10 +185,6 @@ Many device manuals use a 5 or 6-digit addressing scheme where the first digit i
 "100,101,102"
 ```
 
-**Endianness:**
-- Big endian: `"100,101"` (most significant word first)
-- Little endian: `"101,100"` (least significant word first)
-
 **Bit Access:**
 ```
 100.1    # Register 100, bit 1 (LSB)
@@ -196,11 +192,69 @@ Many device manuals use a 5 or 6-digit addressing scheme where the first digit i
 ```
 
 **Auto-expansion for multi-register conversions:**
+
+When you specify a single register address with a multi-register conversion method, the tool automatically reads consecutive registers starting from that address:
+
+```csv
+100,Power,PWR,float,3,kW,
 ```
-registers: 100
-conversion: float
+
+This reads registers 100 and 101 (2 registers for 32-bit float), assuming **big-endian word order** (register 100 = most significant word, register 101 = least significant word).
+
+Auto-expansion register counts:
+- `float` / `float32` / `uint_32` / `int_32`: 2 registers
+- `double` / `uint_64` / `int_64`: 4 registers
+- `ascii_janitza_device_time`: 6 registers
+- `ascii_flores_vfi_event_timestamp`: 12 registers
+
+##### Endianness (Word Order)
+
+Modbus devices store multi-register values in different word orders. The tool processes registers **in the order you list them** — the first register listed becomes the most significant word.
+
+**Big-Endian / Word Order AB (most common):**
+
+Most Modbus devices use big-endian word order where the higher register address holds the least significant word:
+
+```csv
+"100,101",Power,PWR,float,3,kW,
 ```
-Automatically reads registers 100 and 101 for 32-bit float.
+Register 100 = MSW (most significant word), Register 101 = LSW (least significant word)
+
+This is equivalent to auto-expansion: just writing `100` with `float` gives the same result.
+
+**Little-Endian / Word Order BA (word-swapped):**
+
+Some devices (e.g., certain Schneider, Wago, or older PLCs) store the least significant word in the lower register:
+
+```csv
+"101,100",Power,PWR,float,3,kW,
+```
+Register 101 is read first (becomes MSW for conversion), Register 100 is read second (becomes LSW).
+
+By reversing the register order in your CSV, you effectively word-swap the value before conversion.
+
+**How to determine your device's word order:**
+
+1. Read a known value (e.g., a voltage you can verify with a meter)
+2. Try big-endian first: `"100,101"` with `float`
+3. If the value looks wrong (very large, very small, or NaN), try little-endian: `"101,100"` with `float`
+4. Check the device manual — look for terms like "word order", "byte order", "high word first", or "low word first"
+
+**Important notes:**
+- Auto-expansion (single register address) always assumes big-endian
+- For little-endian devices, you must explicitly list registers in reversed order
+- Byte order *within* a register (16-bit) is always big-endian per the Modbus specification — only the *word order* across registers varies
+- The `*_mod10_reverse` methods handle reversed word order for modulus-10 conversions specifically
+
+**Examples showing both word orders:**
+
+```csv
+Associated Register Order,Standard Attribute Name,Vendor Attribute Name,Conversion Method,Modbus Function Code,Units,Enum
+"100,101",Power (Big-Endian),PWR_BE,float,3,kW,
+"101,100",Power (Little-Endian),PWR_LE,float,3,kW,
+"200,201",Energy (Big-Endian),E_BE,uint_32,3,kWh,
+"201,200",Energy (Little-Endian),E_LE,uint_32,3,kWh,
+```
 
 #### Example CSV File
 
@@ -337,9 +391,11 @@ The tool provides comprehensive error detection and reporting:
 - Try `--offset -1` or `--offset +1`
 
 **Incorrect values or scaling**
-- Verify endianness for multi-register values
+- If a float reads as a very large number, very small number, or `NaN`, the word order is likely wrong — try reversing the register order (e.g., `"101,100"` instead of `"100,101"`)
+- If a uint_32/int_32 value is wildly off, the words may be swapped — reverse register order
 - Check conversion method matches data type
-- Compare raw values with expected hex values
+- Compare raw values with expected hex values (the Raw Values column shows exactly what was read)
+- For scaled values (e.g., device reports in tenths), the tool does not auto-scale — the displayed value is the raw converted value
 
 **CSV parsing errors with multi-register entries**
 - Use double quotes around comma-separated registers: `"100,101"`
@@ -356,7 +412,7 @@ The tool provides comprehensive error detection and reporting:
 ## Tips
 
 1. **Register Addressing**: Always verify addresses match device documentation
-2. **Endianness**: Test both big-endian and little-endian for multi-register values
+2. **Endianness**: Auto-expansion assumes big-endian (MSW first). If values look wrong for float/uint_32/int_32, explicitly list registers in reverse order: `"101,100"` instead of relying on auto-expansion from `100`
 3. **Bit Numbering**: Bit 1 = LSB, Bit 16 = MSB for 16-bit registers
 4. **Function Codes**: Use FC 3 (Holding) or FC 4 (Input) for most numeric data
 5. **Testing**: Start with single registers before complex multi-register configurations
