@@ -1,0 +1,18 @@
+FROM python:3.11-windowsservercore
+
+WORKDIR /app
+
+# Copy requirements and install dependencies
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+RUN pip install pyinstaller
+
+# Copy source code
+COPY src/ ./src/
+COPY templates/ ./templates/
+
+# Build executable
+RUN pyinstaller --onefile --windowed --name=ModbusDeviceScan src/modbus_device_scan/pyModbusPollDevice.py
+
+# Copy output to mounted volume
+CMD ["cmd", "/c", "copy dist\\ModbusDeviceScan.exe C:\\output\\"]

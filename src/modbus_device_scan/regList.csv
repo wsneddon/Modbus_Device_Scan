@@ -1,0 +1,28 @@
+Associated Register Order,Standard Attribute Name,Vendor Attribute Name,Control Points List Name,Virtual Device Segment,Units,Conversion Method,Scale,Offset,Modbus Function Code,Polling Frequency,Polling Frequency Unit,Min Threshold,Max Threshold,Enum
+1000.1,Spare 2 Breaker Status,Input 1 Status,Spare 2 Breaker Closed,1,,is_bit_set,1,0,4,1,second,,,1_closed_0_open
+1000.2,Spare 2 Breaker Tripped,Input 2 Status,Spare 2 Breaker Tripped,1,,is_bit_set_invert,1,0,4,1,second,,,1_tripped_0_not_tripped
+1000.3,Spare 3 Breaker Status,Input 3 Status,Spare 3 Breaker Closed,1,,is_bit_set,1,0,4,1,second,,,1_closed_0_open
+1000.4,Spare 3 Breaker Tripped,Input 4 Status,Spare 3 Breaker Tripped,1,,is_bit_set_invert,1,0,4,1,second,,,1_tripped_0_not_tripped
+1000.5,CUPP A Control Power Source,Input 5 Status,CUPP A Control Power Source,1,,is_bit_set,1,0,4,1,second,,,1_available_0_not_available
+1000.6,CUPP B Control Power Source,Input 6 Status,CUPP B Control Power Source,1,,is_bit_set,1,0,4,1,second,,,1_available_0_not_available
+1000.7,Utility Control Power Source,Input 7 Status,Utility Control Power Source,1,,is_bit_set,1,0,4,1,second,,,1_available_0_not_available
+1000.8,Generator Control Power Source,Input 8 Status,Generator Control Power Source,1,,is_bit_set,1,0,4,1,second,,,1_available_0_not_available
+1000.9,24VDC UPS Battery Fault,Input 9 Status,24VDC UPS Battery Fault,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1000.1,24VDC UPS Fault,Input 10 Status,24VDC UPS Fault,1,,is_bit_set_invert,1,d,4,1,second,,,1_true_0_false
+1000.11,24VDC Power Supply Fault,Input 11 Status,24VDC Power Supply Fault,1,,is_bit_set_invert,1,0,4,1,second,,,1_true_0_false
+1000.12,SPD Fault,Input 12 Status,SPD Fault,1,,is_bit_set_invert,1,0,4,1,second,,,1_true_0_false
+1000.13,USB Electrical Mechanical Interlock Fault,Input 13 Status,USB Electrical Mechanical Interlock Fault,1,,is_bit_set_invert,1,0,4,1,second,,,1_true_0_false
+1000.14,Utility Breaker Relay Fault,Input 14 Status,Utility Breaker Relay Fault,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1000.15,Generator Breaker Relay Fault,Input 15 Status,Generator Breaker Relay Fault,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1000.16,ATS 1 Primary Source Available,Input 16 Status,ATS 1 Primary Source Available,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.1,ATS 1 Catcher Source Available,Input 17 Status,ATS 1 Catcher Source Available,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.2,ATS 1 Output Source Connected,Input 18 Status,ATS 1 Output Source Connected,1,,is_bit_set,1,0,4,1,second,,,1_primary_0_catcher
+1001.3,ATS 1 General Alarm,Input 19 Status,ATS 1 General Alarm,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.4,ATS 2 Primary Source Available,Input 20 Status,ATS 2 Primary Source Available,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.5,ATS 2 Catcher Source Available,Input 21 Status,ATS 2 Catcher Source Available,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.6,ATS 2 Output Source Connected,Input 22 Status,ATS 2 Output Source Connected,1,,is_bit_set,1,0,4,1,second,,,1_primary_0_catcher
+1001.7,ATS 2 General Alarm,Input 23 Status,ATS 2 General Alarm,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.8,ATS 3 Primary Source Available,Input 24 Status,ATS 3 Primary Source Available,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.9,ATS 3 Catcher Source Available,Input 25 Status,ATS 3 Catcher Source Available,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false
+1001.1,ATS 3 Output Source Connected,Input 26 Status,ATS 3 Output Source Connected,1,,is_bit_set,1,0,4,1,second,,,1_primary_0_catcher
+1001.11,ATS 3 General Alarm,Input 27 Status,ATS 3 General Alarm,1,,is_bit_set,1,0,4,1,second,,,1_true_0_false

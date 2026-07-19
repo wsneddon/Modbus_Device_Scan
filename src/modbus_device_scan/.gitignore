@@ -1,0 +1,16 @@
+# Automation scripts
+*.sh
+*.applescript
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store

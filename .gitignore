@@ -1,0 +1,52 @@
+*~
+*#
+*.swp
+
+*.DS_Store
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+/.coverage
+/.coverage.*
+/.cache
+/.pytest_cache
+/.mypy_cache
+
+/doc/_apidoc/
+/build
+
+# Modbus log files
+modbus_errors_*.log
+
+# Refactor files
+modbus_refactor
+
+# Template files (large/numerous device configs)
+templates/*.json
+*.xlsx
+*.xls
+
+# Lab testing (hardware-specific, local only)
+lab_testing/
+docker-modbus-simulator/
+simulator.json
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Configuration and data files
+*.csv
+*.txt
+
+# Keep requirements files
+!requirements.txt
+
+# Keep default register list
+!src/modbus_device_scan/regList.csv
+
+# Keep simulator .env (no secrets)
+!simulator/.env

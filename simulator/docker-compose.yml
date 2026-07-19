@@ -1,0 +1,17 @@
+services:
+  modbus-simulator:
+    build: .
+    container_name: modbus-simulator
+    ports:
+      - "192.168.127.201:502:502"
+      - "192.168.127.201:8080:8080"
+      - "192.168.127.201:8081:8081"
+    environment:
+      - TEMPLATE_FILE=${TEMPLATE_FILE:-/app/templates/ABB_Ekip_live.json}
+      - DEFAULTS_FILE=${DEFAULTS_FILE:-}
+      - DEVICE_ID=${DEVICE_ID:-1}
+    volumes:
+      - ../templates:/app/templates:ro
+      - ./defaults:/app/defaults:ro
+      - ./convert_template.py:/app/convert_template.py:ro
+      - ./api.py:/app/api.py:ro
